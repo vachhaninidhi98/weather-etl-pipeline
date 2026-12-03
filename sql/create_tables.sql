@@ -7,3 +7,12 @@ CREATE TABLE IF NOT EXISTS weather_daily (
     loaded_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (city, obs_date)
 );
+
+CREATE TABLE IF NOT EXISTS raw_weather (
+    id          BIGSERIAL PRIMARY KEY,
+    city        TEXT NOT NULL,
+    start_date  DATE NOT NULL,
+    end_date    DATE NOT NULL,
+    payload     JSONB NOT NULL,
+    fetched_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

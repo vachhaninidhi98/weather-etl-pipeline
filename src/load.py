@@ -1,3 +1,4 @@
+import json
 import psycopg2
 
 DB_CONFIG = {
@@ -17,7 +18,20 @@ ON CONFLICT (city, obs_date) DO UPDATE SET
     precip_mm = EXCLUDED.precip_mm,
     loaded_at = now();
 """
+RAW_SQL = """
+INSERT INTO raw_weather (city, start_date, end_date, payload)
+VALUES (%s, %s, %s, %s);
+"""
 
+
+def load_raw(city, start_date, end_date, raw):
+    conn = psycopg2.connect(**DB_CONFIG)
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute(RAW_SQL, (city, start_date, end_date, json.dumps(raw)))
+    finally:
+        conn.close()
 
 def load_rows(rows):
     conn = psycopg2.connect(**DB_CONFIG)

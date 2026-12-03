@@ -1,6 +1,6 @@
 from extract import fetch_weather
 from transform import transform_weather
-from load import load_rows
+from load import load_rows, load_raw
 
 CITIES = {
     "Mumbai": (19.076, 72.8777),
@@ -15,6 +15,7 @@ def run_pipeline(start_date, end_date):
     total = 0
     for city, (lat, lon) in CITIES.items():
         raw = fetch_weather(lat, lon, start_date, end_date)
+        load_raw(city, start_date, end_date, raw)
         rows = transform_weather(city, raw)
         total += load_rows(rows)
         print(f"{city}: {len(rows)} rows")
