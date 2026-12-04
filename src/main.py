@@ -2,6 +2,7 @@ import logging
 
 from extract import fetch_weather
 from transform import transform_weather
+from quality import check_rows
 from load import load_rows, load_raw
 
 logging.basicConfig(
@@ -26,6 +27,7 @@ def run_pipeline(start_date, end_date):
         raw = fetch_weather(lat, lon, start_date, end_date)
         load_raw(city, start_date, end_date, raw)
         rows = transform_weather(city, raw)
+        check_rows(city, rows)
         total += load_rows(rows)
         logger.info("%s: %d rows loaded", city, len(rows))
     return total
